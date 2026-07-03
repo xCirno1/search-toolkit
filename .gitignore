@@ -1,0 +1,28 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+*.zip
+*.crx
+*.pem
+
+# Logs and local environment
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.env
+.env.*
+
+# Generated exports or local test captures
+site-lens-export-*.json
+search-toolkit-export-*.json
+screenshots/

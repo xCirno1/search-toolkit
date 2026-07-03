@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search Toolkit</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-mark" src="icons/search-toolkit.svg" alt="" aria-hidden="true">
+          <div>
+            <h1>Search Toolkit</h1>
+            <p id="site-host">Current website</p>
+          </div>
+        </div>
+        <button id="refresh" class="icon-button" type="button" title="Refresh current site data" aria-label="Refresh current site data">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 1-15.1 6.6M3 12A9 9 0 0 1 18.1 5.4M18 2v4h-4M6 22v-4h4"></path>
+          </svg>
+        </button>
+      </header>
+
+      <section id="status" class="status" hidden></section>
+
+      <section class="score-grid" aria-label="Visit summary">
+        <article class="metric">
+          <span>URL visits</span>
+          <strong id="url-visits">-</strong>
+          <small id="url-last">Loading</small>
+        </article>
+        <article class="metric">
+          <span>Domain visits</span>
+          <strong id="domain-visits">-</strong>
+          <small id="domain-last">Loading</small>
+        </article>
+        <article class="metric">
+          <span>Tracked</span>
+          <strong id="tracked-visits">-</strong>
+          <small id="tracked-last">Loading</small>
+        </article>
+        <article class="metric">
+          <span>Reputation</span>
+          <strong id="reputation-score">-</strong>
+          <small id="category-status">Loading</small>
+        </article>
+      </section>
+
+      <nav class="tabs" aria-label="Search Toolkit views">
+        <button class="tab is-active" type="button" data-tab="overview">Overview</button>
+        <button class="tab" type="button" data-tab="profile">Profile</button>
+        <button class="tab" type="button" data-tab="metadata">Metadata</button>
+        <button class="tab" type="button" data-tab="settings">Settings</button>
+      </nav>
+
+      <section class="panel is-active" data-panel="overview">
+        <dl id="overview-list" class="details-list"></dl>
+        <section class="subsection">
+          <h2>Risk and Context</h2>
+          <ul id="risk-list" class="chip-list"></ul>
+        </section>
+        <section class="subsection">
+          <h2>Recent Tracked Pages</h2>
+          <ol id="recent-pages" class="page-list"></ol>
+        </section>
+      </section>
+
+      <section class="panel" data-panel="profile">
+        <form id="profile-form" class="form-stack">
+          <label class="field">
+            <span>Trust status</span>
+            <select id="profile-trust">
+              <option value="none">Unrated</option>
+              <option value="trusted">Trusted</option>
+              <option value="watch">Watch</option>
+              <option value="research">Research</option>
+              <option value="shopping">Shopping</option>
+              <option value="avoid">Avoid</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <select id="profile-category">
+              <option value="auto">Auto</option>
+              <option value="docs">Docs</option>
+              <option value="dev">Dev</option>
+              <option value="news">News</option>
+              <option value="shopping">Shopping</option>
+              <option value="finance">Finance</option>
+              <option value="social">Social</option>
+              <option value="media">Media</option>
+              <option value="learning">Learning</option>
+              <option value="search">Search</option>
+              <option value="reference">Reference</option>
+              <option value="work">Work</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Tags</span>
+            <input id="profile-tags" type="text" placeholder="work, docs, shopping">
+          </label>
+          <label class="field">
+            <span>Notes</span>
+            <textarea id="profile-notes" rows="5" placeholder="Private note for this domain"></textarea>
+          </label>
+          <div class="button-row">
+            <button class="primary-button" type="submit">Save Profile</button>
+            <button id="clear-profile" class="secondary-button" type="button">Clear Profile</button>
+            <button id="clear-site-stats" class="secondary-button" type="button">Clear Stats</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" data-panel="metadata">
+        <dl id="metadata-list" class="details-list"></dl>
+        <section class="subsection">
+          <h2>Structured Data</h2>
+          <ul id="structured-data" class="chip-list"></ul>
+        </section>
+        <section class="subsection">
+          <h2>Visible Cookies</h2>
+          <ul id="cookie-list" class="chip-list"></ul>
+        </section>
+      </section>
+
+      <section class="panel" data-panel="settings">
+        <form id="settings-form" class="form-stack">
+          <section class="settings-group">
+            <h2>Behavior</h2>
+            <label class="toggle"><input id="inline-enabled" type="checkbox"> Show Search Toolkit on Google</label>
+            <label class="toggle"><input id="show-empty-sites" type="checkbox"> Show rows for new sites</label>
+            <label class="toggle"><input id="emphasize-stats" type="checkbox"> Emphasize statistics with colors</label>
+            <label class="toggle"><input id="show-hover-panel" type="checkbox"> Show hover detail panel</label>
+            <label class="toggle"><input id="show-filter-toolbar" type="checkbox"> Show Google filter toolbar</label>
+            <label class="toggle"><input id="record-search-clicks" type="checkbox"> Remember clicked search queries</label>
+            <label class="toggle"><input id="rdap-enabled" type="checkbox"> Enable RDAP domain age lookups</label>
+            <div class="number-grid">
+              <label class="field compact-field">
+                <span>Google results</span>
+                <input id="max-results" type="number" min="1" max="80" step="1">
+              </label>
+              <label class="field compact-field">
+                <span>Pages per site</span>
+                <input id="max-pages" type="number" min="5" max="200" step="1">
+              </label>
+            </div>
+          </section>
+
+          <section class="settings-group">
+            <h2>Search Background</h2>
+            <label class="toggle"><input id="search-bg-enabled" type="checkbox"> Show background image on Google</label>
+            <label class="field">
+              <span>Image URL</span>
+              <input id="search-bg-url" type="text" placeholder="https://example.com/image.jpg">
+            </label>
+            <div class="bg-file-row">
+              <label class="secondary-button bg-file-label" for="search-bg-file">Browse local file…</label>
+              <input id="search-bg-file" type="file" accept="image/*" hidden>
+              <button id="search-bg-file-clear" class="secondary-button" type="button" hidden>Clear local file</button>
+            </div>
+            <div class="slider-field">
+              <div class="slider-header">
+                <span>Image opacity</span>
+                <span id="search-bg-opacity-val" class="slider-val">28%</span>
+              </div>
+              <input id="search-bg-opacity" type="range" min="0" max="100" step="5">
+            </div>
+            <div class="slider-field">
+              <div class="slider-header">
+                <span>Readability tint</span>
+                <span id="search-bg-tint-val" class="slider-val">72%</span>
+              </div>
+              <input id="search-bg-tint" type="range" min="0" max="100" step="5">
+            </div>
+          </section>
+
+          <section class="settings-group">
+            <h2>Inline Fields</h2>
+            <div id="field-toggles" class="toggle-grid"></div>
+          </section>
+
+          <div class="button-row">
+            <button class="primary-button" type="submit">Save Settings</button>
+            <button id="reset-settings" class="secondary-button" type="button">Reset</button>
+            <button id="export-data" class="secondary-button" type="button">Export JSON</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
